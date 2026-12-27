@@ -1,0 +1,778 @@
+<div id="rubric-modal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Grading Criteria</h2>
+
+            <span class="close-modal">&times;</span>
+        </div>
+        {% if ver == 1 %}
+        <div id="rubric-list">
+        <div class="rubric-item" id="essential">
+
+                <div class="rubric-header">
+                    <span>Argument includes the essential elements and is related to the course contents?</span>
+                    <span class="arrow">&#8250;</span>
+                </div>
+
+                <div class="rubric-body">
+                    <b>Scoring rules</b>
+                    <p>Award 1 if the argument:</p>
+
+                    <ul>
+                        <li>Takes a clear position on the statement (e.g., agree or disagree).</li>
+                        <li>The essential elements of the statement are present.</li>
+                        <li>Contains at least one concept that is included in the course glossary (see the glosary below).</li>
+                    </ul>
+
+                    <p>Award 0 if the argument:</p>
+
+                    <ul>
+                        <li>Does not take a clear position, or</li>
+                        <li>Omits essential elements of the statement.</li>
+                        <li>Does not contain any concepts from the course glossary</li>
+                    </ul>
+
+                    <br />
+
+                    <b>Common mistakes</b>
+
+                    <ul>
+                        <li>Referring to a course concept only implicitly without explicitly naming it.</li>
+                    </ul>
+
+                    <br />
+
+                    <b>Course Glossary</b>
+
+                    <p>
+                        The searchable glossary below contains all concepts covered by the course.
+                        The criterion is satisfied when the argument explicitly mentions at least
+                        one of these concepts.
+                    </p>
+
+                    <input
+                        type="text"
+                        id="concept-search"
+                        placeholder="Search course concepts..."
+                    >
+
+                    <div id="concept-list">
+
+                        <div class="concept-item">4C/ID model</div>
+                        <div class="concept-item">Accommodation</div>
+                        <div class="concept-item">Affective regulation strategies</div>
+                        <div class="concept-item">Algorithms</div>
+                        <div class="concept-item">Articulation</div>
+                        <div class="concept-item">Assessment</div>
+                        <div class="concept-item">Assessment center/development center</div>
+                        <div class="concept-item">Assessment for learning</div>
+                        <div class="concept-item">Assessment of learning</div>
+                        <div class="concept-item">Assimilation</div>
+                        <div class="concept-item">Attitude</div>
+                        <div class="concept-item">Authentic learning</div>
+                        <div class="concept-item">Authentic task</div>
+                        <div class="concept-item">Behaviorism</div>
+                        <div class="concept-item">Belief</div>
+                        <div class="concept-item">Black box</div>
+                        <div class="concept-item">Bloom's taxonomy</div>
+                        <div class="concept-item">Buggy procedure</div>
+                        <div class="concept-item">Chunking</div>
+                        <div class="concept-item">Classical conditioning</div>
+                        <div class="concept-item">Co-assessment</div>
+                        <div class="concept-item">Coaching</div>
+                        <div class="concept-item">Cognitive apprenticeship</div>
+                        <div class="concept-item">Cognitive strategies</div>
+                        <div class="concept-item">Collaborative learning</div>
+                        <div class="concept-item">Community of practice</div>
+                        <div class="concept-item">Competency-based education</div>
+                        <div class="concept-item">Concept validity/relevance</div>
+                        <div class="concept-item">Concept or insight questions</div>
+                        <div class="concept-item">Concepts</div>
+                        <div class="concept-item">Consequential validity</div>
+                        <div class="concept-item">Constructive controversy</div>
+                        <div class="concept-item">Constructivism (radical constructivism and socioconstructivism)</div>
+                        <div class="concept-item">Content validity/equilibrium</div>
+                        <div class="concept-item">Criterion-based assessment/absolute assessment</div>
+                        <div class="concept-item">Criterion-based interview</div>
+                        <div class="concept-item">Declarative knowledge</div>
+                        <div class="concept-item">Declarative memory/explicit memory</div>
+                        <div class="concept-item">Descriptive feedback</div>
+                        <div class="concept-item">Descriptive scale</div>
+                        <div class="concept-item">Discovery learning</div>
+                        <div class="concept-item">Domain-specific knowledge</div>
+                        <div class="concept-item">Drill and practice</div>
+                        <div class="concept-item">Educational context</div>
+                        <div class="concept-item">Elaborate organization of learning content</div>
+                        <div class="concept-item">Environment</div>
+                        <div class="concept-item">Episodic memory/autobiographical memory</div>
+                        <div class="concept-item">Equilibration</div>
+                        <div class="concept-item">Evaluation</div>
+                        <div class="concept-item">Evaluative feedback</div>
+                        <div class="concept-item">Exploration</div>
+                        <div class="concept-item">Extrinsic motivation</div>
+                        <div class="concept-item">Facts</div>
+                        <div class="concept-item">Fading</div>
+                        <div class="concept-item">Feedback</div>
+                        <div class="concept-item">Form of instruction</div>
+                        <div class="concept-item">Formative evaluation</div>
+                        <div class="concept-item">Generalization</div>
+                        <div class="concept-item">Gestalt psychology</div>
+                        <div class="concept-item">Graphic scale</div>
+                        <div class="concept-item">Group norm-oriented assessment/relative assessment</div>
+                        <div class="concept-item">Halo effect</div>
+                        <div class="concept-item">Heuristics/problem-solving strategy</div>
+                        <div class="concept-item">Hidden curriculum</div>
+                        <div class="concept-item">Implicit learning</div>
+                        <div class="concept-item">Incidental learning</div>
+                        <div class="concept-item">Information processing approach</div>
+                        <div class="concept-item">Intentional learning</div>
+                        <div class="concept-item">Interiorization hypothesis</div>
+                        <div class="concept-item">Intrinsic motivation</div>
+                        <div class="concept-item">Knowledge questions</div>
+                        <div class="concept-item">Learner-centered assessment/self-oriented norm</div>
+                        <div class="concept-item">Learning</div>
+                        <div class="concept-item">Learning environment</div>
+                        <div class="concept-item">Learning outcome</div>
+                        <div class="concept-item">Learning processes</div>
+                        <div class="concept-item">Learning strategies/study strategy</div>
+                        <div class="concept-item">Learning to learn</div>
+                        <div class="concept-item">Linear ordering of learning content</div>
+                        <div class="concept-item">Meaningful learning</div>
+                        <div class="concept-item">Meaningless learning/rote learning</div>
+                        <div class="concept-item">Medium</div>
+                        <div class="concept-item">Metacognition</div>
+                        <div class="concept-item">Metacognitive knowledge</div>
+                        <div class="concept-item">Metacognitive skill</div>
+                        <div class="concept-item">Misconception</div>
+                        <div class="concept-item">Modeling</div>
+                        <div class="concept-item">Motor skill</div>
+                        <div class="concept-item">Numerical scale</div>
+                        <div class="concept-item">Objective-setting</div>
+                        <div class="concept-item">Observation</div>
+                        <div class="concept-item">Operant conditioning</div>
+                        <div class="concept-item">Overall test</div>
+                        <div class="concept-item">Peer assessment</div>
+                        <div class="concept-item">Performance assessment/skill task</div>
+                        <div class="concept-item">Permanent memory/long-term memory</div>
+                        <div class="concept-item">Piaget's developmental theory</div>
+                        <div class="concept-item">Portfolio</div>
+                        <div class="concept-item">Powerful learning environment</div>
+                        <div class="concept-item">Problem-based learning</div>
+                        <div class="concept-item">Procedural knowledge</div>
+                        <div class="concept-item">Procedural memory</div>
+                        <div class="concept-item">Procedures</div>
+                        <div class="concept-item">Process evaluation</div>
+                        <div class="concept-item">Programmed instruction</div>
+                        <div class="concept-item">Product evaluation</div>
+                        <div class="concept-item">Rating scale</div>
+                        <div class="concept-item">Reflection</div>
+                        <div class="concept-item">Reflection questions</div>
+                        <div class="concept-item">Reliability</div>
+                        <div class="concept-item">Role-changing teaching</div>
+                        <div class="concept-item">Scaffolding (scaffolds)</div>
+                        <div class="concept-item">Self-assessment</div>
+                        <div class="concept-item">Self-regulation/self-directed learning</div>
+                        <div class="concept-item">Semantic memory</div>
+                        <div class="concept-item">Sensory memory</div>
+                        <div class="concept-item">Sequential ordering of learning content</div>
+                        <div class="concept-item">Seven-leap learning</div>
+                        <div class="concept-item">Situated cognition</div>
+                        <div class="concept-item">Situated thinking processes/Distributed activity</div>
+                        <div class="concept-item">Spiral organization of learning content</div>
+                        <div class="concept-item">Summative evaluation</div>
+                        <div class="concept-item">Tacit knowledge</div>
+                        <div class="concept-item">Teaching</div>
+                        <div class="concept-item">Teaching machine</div>
+                        <div class="concept-item">Teaching to the test</div>
+                        <div class="concept-item">Teaching-learning environment</div>
+                        <div class="concept-item">Test matrix</div>
+                        <div class="concept-item">Tip-of-the-tongue phenomenon</div>
+                        <div class="concept-item">Transfer</div>
+                        <div class="concept-item">Transparency</div>
+                        <div class="concept-item">Unique learning process theories</div>
+                        <div class="concept-item">Validity</div>
+                        <div class="concept-item">Working format</div>
+                        <div class="concept-item">Working memory/short-term memory</div>
+                        <div class="concept-item">Zone of proximal development</div>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- ================================================== -->
+            <!-- RUBRIC 2: CAUSE/APPLICATION/EFFECT + CONTENT ERRORS -->
+            <!-- ================================================== -->
+
+            <div class="rubric-item" id="content">
+
+                <div class="rubric-header">
+                    <span>Argument contains no content errors and identifies a cause, its specific tool, and an effect?</span>
+                    <span class="arrow">&#8250;</span>
+                </div>
+
+                <div class="rubric-body">
+
+                    <!-- Cause, application, effect -->
+
+                    <b>Scoring rules</b>
+
+                    <p>Award 1 if the argument:</p>
+
+                    <ul>
+                        <li>Identifies a cause.</li>
+                        <li>Provides a specific tool as an example of the cause — identifies a tool, technology, or other concrete instance of the cause (e.g., a mobile app, VR glasses, an online quiz, a digital discussion forum, a computer program, an interactive whiteboard, etc.).</li>
+                        <li>Identifies a potential effect — states the outcome that could result from the cause.</li>
+                        <li>Does not contain factual errors related to the course content.</li>
+                        <li>Makes claims that are consistent with the course materials.</li>
+                        <li>The argument may apply the referenced theory to contexts not explicitly discussed in the course text (e.g., effects of digital technologies on learning). Such extensions do not need to be explicitly supported by the course text, provided they do not contradict or misrepresent the referenced theory.</li>
+                    </ul>
+
+                    <p>Award 0 if the argument:</p>
+
+                    <ul>
+                        <li>Omits the cause, the specific tool, or the potential effect</li>
+                        <li>Contradicts the information presented in the course materials.</li>
+                    </ul>
+
+                    <br />
+
+                    <b>Common mistakes:</b>
+
+                    <ul>
+                        <li>Stating a cause and a potential effect without providing a specific tool as an example of the cause.</li>
+                        <li>Assuming the tool is obvious instead of explicitly naming it.</li>
+                        <li>Misinterpreting a concept from the course.</li>
+                        <li>Making claims that contradict the course materials.</li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <!-- ================================================== -->
+            <!-- RUBRIC 3: NUANCE + FRAMEWORK-SOURCE -->
+            <!-- ================================================== -->
+
+            <div class="rubric-item" id="depth">
+
+                <div class="rubric-header">
+                    <span>Argument is nuanced and contains a recognized framework-source pair?</span>
+                    <span class="arrow">&#8250;</span>
+                </div>
+
+                <div class="rubric-body">
+
+                    <!-- Nuance -->
+
+                    <b>Scoring rules</b>
+
+                    <p>Award 1 if the argument:</p>
+
+                    <ul>
+                        <li>Contains at least one expression indicating appropriate qualification or nuance (examples include: <i>may, can, could, might, often, depending on, under conditions</i>, etc.).</li>
+                        <li>Does not contain absolute or overly categorical statements (examples include: <i>always, never, all, every, must, proves, only, everyone</i>, etc.).</li>
+                        <li>Explicitly names a theoretical framework and cites its matching primary source from the recognized framework–source list below.</li>
+                    </ul>
+
+                    <p>Award 0 if the argument:</p>
+
+                    <ul>
+                        <li>Does not contain any expressions indicating nuance, or</li>
+                        <li>Includes one or more expressions that present the claim as absolute or universally true.</li>
+                        <li>Does not provide a recognized framework–source pair.</li>
+                    </ul>
+
+                    <br />
+
+                    <b>Important notes</b>
+
+                    <ul>
+                        <li>Expressions that only specify the context or theoretical perspective
+                        (e.g., <i>according to Skinner, from a framework's perspective</i>)
+                            do not count as indicators of nuance on their own.</li>
+
+                        <li>If you cannot find a matching framework-source pair in the list,
+                        award 0, even if the framework or citation seems relevant.</li>
+                    </ul>
+                    <br />
+
+                    <b>Recognized framework-source pairs</b>
+
+                    <p class="rubric-note">
+                        The list below contains all recognized framework-source pairs.
+                    </p>
+
+                    <input
+                        type="text"
+                        id="framework-search"
+                        placeholder="Search theoretical frameworks..."
+                    >
+
+                    <div id="framework-list" class="concept-list">
+
+                        <div class="concept-item">
+                            <strong>Discovery learning</strong><br>
+                            <span class="concept-source">Mayer et al. (2004)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Operant conditioning</strong><br>
+                            <span class="concept-source">Skinner (1958)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Behaviorism</strong><br>
+                            <span class="concept-source">Skinner (1958)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Associatism</strong><br>
+                            <span class="concept-source">Skinner (1958)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Situated cognition</strong><br>
+                            <span class="concept-source">Brown et al. (1989)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Cognitive apprenticeship</strong><br>
+                            <span class="concept-source">Brown et al. (1989)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Powerful learning environment</strong><br>
+                            <span class="concept-source">Brown et al. (1989)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Bloom's taxonomy</strong><br>
+                            <span class="concept-source">Anderson (2005)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Curriculum alignment</strong><br>
+                            <span class="concept-source">Anderson (2005)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Self-directed learning</strong><br>
+                            <span class="concept-source">Vermunt &amp; Verloop (1999)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Process-oriented education</strong><br>
+                            <span class="concept-source">Vermunt &amp; Verloop (1999)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Instructional disobedience</strong><br>
+                            <span class="concept-source">Elen (2020)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Self-determination theory</strong><br>
+                            <span class="concept-source">Vansteenkiste et al. (2007)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Constructivism</strong><br>
+                            <span class="concept-source">Von Glasersfeld (2001)</span>
+                        </div>
+
+                        <div class="concept-item">
+                            <strong>Information processing approach</strong><br>
+                            <span class="concept-source">Glaser (1984)</span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            </div>
+
+        {% else %}
+        <div id="rubric-list">
+             <div class="rubric-item" id="essential-1">
+                <div class="rubric-header">
+                    <span>Argument includes the essential elements of the statement?</span>
+                    <span class="arrow">&#8250;</span>
+                </div>
+                <div class="rubric-body">
+                    <b>Description</b>
+                <p>Award 0.5 if the argument:</p>
+                <ul>
+                    <li>Takes a clear position on the statement (e.g., agree or disagree).</li>
+                    <li>The essential elements of the statement are present.</li>
+                </ul>
+                <p>Award 0 if the argument:</p>
+                <ul>
+                    <li>Does not take a clear position, or</li>
+                    <li>Omits essential elements of the statement.</li>
+                </ul>
+                <br />
+                </div>
+            </div>
+            <div class="rubric-item" id="course-concepts">
+
+            <div class="rubric-header">
+                <span>Argument is related to the course contents?</span>
+                <span class="arrow">&#8250;</span>
+            </div>
+
+            <div class="rubric-body">
+
+                <b>Description</b>
+
+                <ul>
+                    <li>Award 0.5 if the argument contains at least one concept that is included in the course glossary.</li>
+                    <li>Award 0 if the argument does not contain any concepts from the course glossary.</li>
+                </ul>
+                <br />
+                <b>Common mistakes</b>
+
+                <ul>
+                    <li>Referring to a course concept only implicitly without explicitly naming it.</li>
+                </ul>
+                <br />
+                <b>Course Glossary</b>
+                <p>The searchable glossary below contains all concepts covered by the course. The criterion is satisfied when the argument explicitly mentions at least one of these concepts.</p>
+                <input
+                    type="text"
+                    id="concept-search"
+                    placeholder="Search course concepts..."
+                >
+
+                <div id="concept-list">
+                    <div class="concept-item">4C/ID model</div>
+                    <div class="concept-item">Accommodation</div>
+                    <div class="concept-item">Affective regulation strategies</div>
+                    <div class="concept-item">Algorithms</div>
+                    <div class="concept-item">Articulation</div>
+                    <div class="concept-item">Assessment</div>
+                    <div class="concept-item">Assessment center/development center</div>
+                    <div class="concept-item">Assessment for learning</div>
+                    <div class="concept-item">Assessment of learning</div>
+                    <div class="concept-item">Assimilation</div>
+                    <div class="concept-item">Attitude</div>
+                    <div class="concept-item">Authentic learning</div>
+                    <div class="concept-item">Authentic task</div>
+                    <div class="concept-item">Behaviorism</div>
+                    <div class="concept-item">Belief</div>
+                    <div class="concept-item">Black box</div>
+                    <div class="concept-item">Bloom's taxonomy</div>
+                    <div class="concept-item">Buggy procedure</div>
+                    <div class="concept-item">Chunking</div>
+                    <div class="concept-item">Classical conditioning</div>
+                    <div class="concept-item">Co-assessment</div>
+                    <div class="concept-item">Coaching</div>
+                    <div class="concept-item">Cognitive apprenticeship</div>
+                    <div class="concept-item">Cognitive strategies</div>
+                    <div class="concept-item">Collaborative learning</div>
+                    <div class="concept-item">Community of practice</div>
+                    <div class="concept-item">Competency-based education</div>
+                    <div class="concept-item">Concept validity/relevance</div>
+                    <div class="concept-item">Concept or insight questions</div>
+                    <div class="concept-item">Concepts</div>
+                    <div class="concept-item">Consequential validity</div>
+                    <div class="concept-item">Constructive controversy</div>
+                    <div class="concept-item">Constructivism (radical constructivism and socioconstructivism)</div>
+                    <div class="concept-item">Content validity/equilibrium</div>
+                    <div class="concept-item">Criterion-based assessment/absolute assessment</div>
+                    <div class="concept-item">Criterion-based interview</div>
+                    <div class="concept-item">Declarative knowledge</div>
+                    <div class="concept-item">Declarative memory/explicit memory</div>
+                    <div class="concept-item">Descriptive feedback</div>
+                    <div class="concept-item">Descriptive scale</div>
+                    <div class="concept-item">Discovery learning</div>
+                    <div class="concept-item">Domain-specific knowledge</div>
+                    <div class="concept-item">Drill and practice</div>
+                    <div class="concept-item">Educational context</div>
+                    <div class="concept-item">Elaborate organization of learning content</div>
+                    <div class="concept-item">Environment</div>
+                    <div class="concept-item">Episodic memory/autobiographical memory</div>
+                    <div class="concept-item">Equilibration</div>
+                    <div class="concept-item">Evaluation</div>
+                    <div class="concept-item">Evaluative feedback</div>
+                    <div class="concept-item">Exploration</div>
+                    <div class="concept-item">Extrinsic motivation</div>
+                    <div class="concept-item">Facts</div>
+                    <div class="concept-item">Fading</div>
+                    <div class="concept-item">Feedback</div>
+                    <div class="concept-item">Form of instruction</div>
+                    <div class="concept-item">Formative evaluation</div>
+                    <div class="concept-item">Generalization</div>
+                    <div class="concept-item">Gestalt psychology</div>
+                    <div class="concept-item">Graphic scale</div>
+                    <div class="concept-item">Group norm-oriented assessment/relative assessment</div>
+                    <div class="concept-item">Halo effect</div>
+                    <div class="concept-item">Heuristics/problem-solving strategy</div>
+                    <div class="concept-item">Hidden curriculum</div>
+                    <div class="concept-item">Implicit learning</div>
+                    <div class="concept-item">Incidental learning</div>
+                    <div class="concept-item">Information processing approach</div>
+                    <div class="concept-item">Intentional learning</div>
+                    <div class="concept-item">Interiorization hypothesis</div>
+                    <div class="concept-item">Intrinsic motivation</div>
+                    <div class="concept-item">Knowledge questions</div>
+                    <div class="concept-item">Learner-centered assessment/self-oriented norm</div>
+                    <div class="concept-item">Learning</div>
+                    <div class="concept-item">Learning environment</div>
+                    <div class="concept-item">Learning outcome</div>
+                    <div class="concept-item">Learning processes</div>
+                    <div class="concept-item">Learning strategies/study strategy</div>
+                    <div class="concept-item">Learning to learn</div>
+                    <div class="concept-item">Linear ordering of learning content</div>
+                    <div class="concept-item">Meaningful learning</div>
+                    <div class="concept-item">Meaningless learning/rote learning</div>
+                    <div class="concept-item">Medium</div>
+                    <div class="concept-item">Metacognition</div>
+                    <div class="concept-item">Metacognitive knowledge</div>
+                    <div class="concept-item">Metacognitive skill</div>
+                    <div class="concept-item">Misconception</div>
+                    <div class="concept-item">Modeling</div>
+                    <div class="concept-item">Motor skill</div>
+                    <div class="concept-item">Numerical scale</div>
+                    <div class="concept-item">Objective-setting</div>
+                    <div class="concept-item">Observation</div>
+                    <div class="concept-item">Operant conditioning</div>
+                    <div class="concept-item">Overall test</div>
+                    <div class="concept-item">Peer assessment</div>
+                    <div class="concept-item">Performance assessment/skill task</div>
+                    <div class="concept-item">Permanent memory/long-term memory</div>
+                    <div class="concept-item">Piaget's developmental theory</div>
+                    <div class="concept-item">Portfolio</div>
+                    <div class="concept-item">Powerful learning environment</div>
+                    <div class="concept-item">Problem-based learning</div>
+                    <div class="concept-item">Procedural knowledge</div>
+                    <div class="concept-item">Procedural memory</div>
+                    <div class="concept-item">Procedures</div>
+                    <div class="concept-item">Process evaluation</div>
+                    <div class="concept-item">Programmed instruction</div>
+                    <div class="concept-item">Product evaluation</div>
+                    <div class="concept-item">Rating scale</div>
+                    <div class="concept-item">Reflection</div>
+                    <div class="concept-item">Reflection questions</div>
+                    <div class="concept-item">Reliability</div>
+                    <div class="concept-item">Role-changing teaching</div>
+                    <div class="concept-item">Scaffolding (scaffolds)</div>
+                    <div class="concept-item">Self-assessment</div>
+                    <div class="concept-item">Self-regulation/self-directed learning</div>
+                    <div class="concept-item">Semantic memory</div>
+                    <div class="concept-item">Sensory memory</div>
+                    <div class="concept-item">Sequential ordering of learning content</div>
+                    <div class="concept-item">Seven-leap learning</div>
+                    <div class="concept-item">Situated cognition</div>
+                    <div class="concept-item">Situated thinking processes/Distributed activity</div>
+                    <div class="concept-item">Spiral organization of learning content</div>
+                    <div class="concept-item">Summative evaluation</div>
+                    <div class="concept-item">Tacit knowledge</div>
+                    <div class="concept-item">Teaching</div>
+                    <div class="concept-item">Teaching machine</div>
+                    <div class="concept-item">Teaching to the test</div>
+                    <div class="concept-item">Teaching-learning environment</div>
+                    <div class="concept-item">Test matrix</div>
+                    <div class="concept-item">Tip-of-the-tongue phenomenon</div>
+                    <div class="concept-item">Transfer</div>
+                    <div class="concept-item">Transparency</div>
+                    <div class="concept-item">Unique learning process theories</div>
+                    <div class="concept-item">Validity</div>
+                    <div class="concept-item">Working format</div>
+                    <div class="concept-item">Working memory/short-term memory</div>
+                    <div class="concept-item">Zone of proximal development</div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="rubric-item" id="content-1">
+                <div class="rubric-header">
+                    <span>Argument identifies a cause, its specific tool, and a potential effect?</span>
+                    <span class="arrow">&#8250;</span>
+                </div>
+                <div class="rubric-body">
+                    <b>Description</b>
+                <p>Award 0.5 if the argument:</p>
+                <ul>
+                    <li>Identifies a cause.</li>
+                    <li>Provides a specific tool as an example of the cause — identifies a tool, technology, or other concrete instance of the cause (e.g., a mobile app, VR glasses, an online quiz, a digital discussion forum, a computer program, an interactive whiteboard, etc.).</li>
+                    <li>Identifies a potential effect — states the outcome that could result from the cause.</li>
+                </ul>
+                <p>Award 0 if the argument:</p>
+                <ul>
+                    <li>Omits the cause, the specific tool, or the potential effect</li>
+                </ul>
+                <br />
+                <b>Common mistakes:</b>
+                <ul>
+                    <li>Stating a cause and a potential effect without providing a specific tool as an example of the cause.</li>
+                    <li>Assuming the tool is obvious instead of explicitly naming it.</li>
+                </ul>
+                <br />
+                </div>
+            </div>
+    <div class="rubric-item" id="content-2">
+                <div class="rubric-header">
+                    <span>Argument contains no content errors?</span>
+                    <span class="arrow">&#8250;</span>
+                </div>
+                <div class="rubric-body">
+                    <b>Description</b>
+                <p>Award 0.5 if the argument:</p>
+                <ul>
+                    <li>Does not contain factual errors related to the course content.</li>
+                    <li>Makes claims that are consistent with the course materials.</li>
+                    <li>The argument may apply the referenced theory to contexts not explicitly discussed in the course text (e.g., effects of digital technologies on learning). Such extensions do not need to be explicitly supported by the course text, provided they do not contradict or misrepresent the referenced theory.</li>
+                </ul>
+                <p>Award 0 if the argument:</p>
+                <ul>
+                    <li>Contradicts the information presented in the course materials.</li>
+                </ul>
+                <br />
+                <b>Common mistakes:</b>
+                <ul>
+                    <li>Misinterpreting a concept from the course.</li>
+                    <li>Making claims that contradict the course materials.</li>
+                </ul>
+                <br />
+                </div>
+    </div>
+    <div class="rubric-item" id="depth-1">
+                <div class="rubric-header">
+                    <span>Argument is nuanced?</span>
+                    <span class="arrow">&#8250;</span>
+                </div>
+                <div class="rubric-body">
+                    <b>Description</b>
+                <p>Award 0.5 if the argument:</p>
+                <ul>
+                    <li>Contains at least one expression indicating appropriate qualification or nuance (examples include: <i>may, can, could, might, often, depending on, under conditions</i>, etc.).</li>
+                    <li>Does not contain absolute or overly categorical statements (examples include: <i>always, never, all, every, must, proves, only, everyone</i>, etc.).</li>
+                </ul>
+                <p>Award 0 if the argument:</p>
+                <ul>
+                    <li>Does not contain any expressions indicating nuance, or</li>
+                    <li>Includes one or more expressions that present the claim as absolute or universally true.</li>
+                </ul>
+                <br />
+                <b>Important note</b>
+                    <p>Expressions that only specify the context or theoretical perspective (e.g., <i>according to Skinner, from a framework's perspective</i>) do not count as indicators of nuance on their own.</p>
+                </div>
+    </div>
+    <div class="rubric-item" id="depth-2">
+                <div class="rubric-header">
+                    <span>Argument contains a recognized framework–source pair?</span>
+                    <span class="arrow">&#8250;</span>
+                </div>
+                <div class="rubric-body">
+                    <b>Description</b>
+                <p>Award 0.5 if the argument:</p>
+                <ul>
+                    <li>A theoretical framework is explicitly named.</li>
+                    <li>Its primary source is cited.</li>
+                    <li>Both match one framework–source pair in the list below.</li>
+                </ul>
+                <p>Award 0 if the argument:</p>
+                <ul>
+                    <li>The framework or the cited source is not in the list.</li>
+                    <li>The cited source is not the matching source in the list.</li>
+                    <li>The framework–source pair cannot be found in the list.</li>
+                </ul>
+                    <p><b>Important: </b>If you cannot find a matching framework–source pair in the list, award 0, even if the framework or citation seems relevant.</p>
+                <br />
+                <b>Recognized framework–source pairs</b>
+                    <p class="rubric-note">
+        The list below contains all recognized framework–source pairs.
+    </p>
+
+    <input
+        type="text"
+        id="framework-search"
+        placeholder="Search theoretical frameworks...">
+
+    <div id="framework-list" class="concept-list">
+
+        <div class="concept-item">
+            <strong>Discovery learning</strong><br>
+            <span class="concept-source">Mayer et al. (2004)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Operant conditioning</strong><br>
+            <span class="concept-source">Skinner (1958)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Behaviorism</strong><br>
+            <span class="concept-source">Skinner (1958)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Associatism</strong><br>
+            <span class="concept-source">Skinner (1958)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Situated cognition</strong><br>
+            <span class="concept-source">Brown et al. (1989)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Cognitive apprenticeship</strong><br>
+            <span class="concept-source">Brown et al. (1989)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Powerful learning environment</strong><br>
+            <span class="concept-source">Brown et al. (1989)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Bloom's taxonomy</strong><br>
+            <span class="concept-source">Anderson (2005)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Curriculum alignment</strong><br>
+            <span class="concept-source">Anderson (2005)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Self-directed learning</strong><br>
+            <span class="concept-source">Vermunt &amp; Verloop (1999)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Process-oriented education</strong><br>
+            <span class="concept-source">Vermunt &amp; Verloop (1999)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Instructional disobedience</strong><br>
+            <span class="concept-source">Elen (2020)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Self-determination theory</strong><br>
+            <span class="concept-source">Vansteenkiste et al. (2007)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Constructivism</strong><br>
+            <span class="concept-source">Von Glasersfeld (2001)</span>
+        </div>
+
+        <div class="concept-item">
+            <strong>Information processing approach</strong><br>
+            <span class="concept-source">Glaser (1984)</span>
+        </div>
+                </div>
+    </div>
+    </div>
+    </div>
+    {% endif %}
+    </div>
+    </div>

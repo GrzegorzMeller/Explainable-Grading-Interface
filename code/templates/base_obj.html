@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assessment Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+   <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "y4tamnvjyi");
+    window.clarity("identify", "{{ participant_id }}");
+    window.clarity('consentv2', {
+        ad_Storage: "denied",
+        analytics_Storage: "granted"
+    });
+</script>
+
+</head>
+
+<body>
+
+    {% block content %}
+    {% endblock %}
+
+    {% include "partials/grading_criteria.html" %}
+    {% include "partials/width_control.html" %}
+
+</body>
+<script>
+    const modal = document.getElementById("rubric-modal");
+
+document.getElementById("view-rubrics-btn").onclick = () => {
+    modal.style.display = "block";
+};
+
+document.querySelector(".close-modal").onclick = () => {
+    modal.style.display = "none";
+};
+
+window.onclick = e => {
+    if(e.target === modal){
+        modal.style.display = "none";
+    }
+};
+
+document.addEventListener("keydown", e => {
+    if(e.key === "Escape"){
+        modal.style.display = "none";
+    }
+});
+
+    document.querySelectorAll(".rubric-header").forEach(header => {
+
+    header.addEventListener("click", function () {
+
+        const item = this.parentElement;
+        const body = item.querySelector(".rubric-body");
+
+        item.classList.toggle("open");
+
+        if (item.classList.contains("open")) {
+            body.style.display = "block";
+        } else {
+            body.style.display = "none";
+        }
+
+    });
+
+});
+
+document.querySelectorAll(".rubric-link").forEach(link => {
+
+    link.addEventListener("click", function(e){
+
+        e.preventDefault();
+
+        // Open the modal
+        document.getElementById("rubric-modal").style.display = "flex";
+
+        // Expand the requested rubric
+        const rubricId = this.dataset.rubric;
+        const item = document.getElementById(rubricId);
+
+        if(item && !item.classList.contains("open")){
+            item.querySelector(".rubric-header").click();
+        }
+
+        item?.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+});
+
+const search = document.getElementById("concept-search");
+
+search.addEventListener("input", function(){
+
+    const query = this.value.toLowerCase();
+
+    document.querySelectorAll(".concept-item").forEach(item=>{
+
+        item.style.display =
+            item.textContent.toLowerCase().includes(query)
+                ? ""
+                : "none";
+
+    });
+
+});
+
+const frameworkSearch = document.getElementById("framework-search");
+
+if (frameworkSearch) {
+
+    frameworkSearch.addEventListener("input", function () {
+
+        const query = this.value.toLowerCase();
+
+        document.querySelectorAll("#framework-list .concept-item").forEach(item => {
+
+            item.style.display =
+                item.textContent.toLowerCase().includes(query)
+                    ? "block"
+                    : "none";
+        });
+    });
+}
+</script>
+</html>

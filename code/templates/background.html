@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Initial Questionnaire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='login_styles.css') }}">
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "y4tamnvjyi");
+    window.clarity("identify", "{{ participant_id }}");
+    window.clarity('consentv2', {
+        ad_Storage: "denied",
+        analytics_Storage: "granted"
+    });
+</script>
+</head>
+
+<body>
+
+<div class="top-bar">
+    ✍ AI Assessment Tool for the Instructional Psychology Course
+</div>
+
+<div class="login-container questionnaire-container">
+    <div class="login-card questionnaire-card">
+    <div class="info-section">
+
+        <form action="{{ url_for('save_background_questionnaire') }}" method="POST">
+
+    <!-- Question 1 -->
+    <div class="radio-options">
+        <b>1. Does your current work involve teaching?</b>
+
+        <label>
+            <input type="radio" name="teaching" value="Yes" required>
+            Yes
+        </label>
+
+        <label>
+            <input type="radio" name="teaching" value="No">
+            No
+        </label>
+    </div> <br />
+
+
+    <!-- Question 2 -->
+    <div class="radio-options">
+        <b>
+            2. Does your current work involve grading or evaluating exams,
+            assignments, essays, or other student work?
+        </b>
+
+        <label>
+            <input type="radio" name="grading" value="Yes" required>
+            Yes
+        </label>
+
+        <label>
+            <input type="radio" name="grading" value="No">
+            No
+        </label>
+    </div><br />
+
+
+    <!-- Question 3 -->
+    <div class="radio-options">
+        <b>3. How many years of teaching experience do you have?</b>
+
+        <label>
+            <input type="radio" name="teaching_experience" value="0 years" required>
+            0 years
+        </label>
+
+        <label>
+            <input type="radio" name="teaching_experience" value="Less than 1 year">
+            Less than 1 year
+        </label>
+
+        <label>
+            <input type="radio" name="teaching_experience" value="1–2 years">
+            1–2 years
+        </label>
+
+        <label>
+            <input type="radio" name="teaching_experience" value="3–5 years">
+            3–5 years
+        </label>
+
+        <label>
+            <input type="radio" name="teaching_experience" value="6–10 years">
+            6–10 years
+        </label>
+
+        <label>
+            <input type="radio" name="teaching_experience" value="More than 10 years">
+            More than 10 years
+        </label>
+    </div><br />
+
+
+    <!-- Question 4 -->
+    <div class="radio-options">
+        <b>
+            4. How many years of experience do you have grading or evaluating
+            students' exams, assignments, essays, or other academic work?
+        </b>
+
+        <label>
+            <input type="radio" name="grading_experience" value="0 years" required>
+            0 years
+        </label>
+
+        <label>
+            <input type="radio" name="grading_experience" value="Less than 1 year">
+            Less than 1 year
+        </label>
+
+        <label>
+            <input type="radio" name="grading_experience" value="1–2 years">
+            1–2 years
+        </label>
+
+        <label>
+            <input type="radio" name="grading_experience" value="3–5 years">
+            3–5 years
+        </label>
+
+        <label>
+            <input type="radio" name="grading_experience" value="6–10 years">
+            6–10 years
+        </label>
+
+        <label>
+            <input type="radio" name="grading_experience" value="More than 10 years">
+            More than 10 years
+        </label>
+    </div><br />
+
+
+    <!-- Attention check -->
+    <div class="radio-options">
+        <b>
+            5. To show that you are reading the questions carefully,
+            please select "Agree" for this statement.
+        </b>
+
+        <label>
+            <input type="radio" name="attention_check" value="1" required>
+            Strongly disagree
+        </label>
+
+        <label>
+            <input type="radio" name="attention_check" value="2">
+            Disagree
+        </label>
+
+        <label>
+            <input type="radio" name="attention_check" value="3">
+            Neither agree nor disagree
+        </label>
+
+        <label>
+            <input type="radio" name="attention_check" value="4">
+            Agree
+        </label>
+
+        <label>
+            <input type="radio" name="attention_check" value="5">
+            Strongly agree
+        </label>
+    </div>
+
+     <button
+    type="submit"
+    style="
+        display: block;
+        margin: 24px auto 0 auto;
+        padding: 10px 28px;
+        border: none;
+        border-radius: 7px;
+        background: #2f8fa3;
+        color: white;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+    "
+>
+    Continue
+</button>
+</form>
+   </div>
+   </div>
+</div>
+
+<script>
+    const checkboxes = document.querySelectorAll('.requirement-checkbox');
+    const startButton = document.getElementById('start-button');
+
+    function updateButton() {
+        const allChecked = Array.from(checkboxes).every(
+            checkbox => checkbox.checked
+        );
+
+        startButton.disabled = !allChecked;
+
+        if (allChecked) {
+            startButton.style.cursor = 'pointer';
+            startButton.style.opacity = '1';
+        } else {
+            startButton.style.cursor = 'not-allowed';
+            startButton.style.opacity = '0.5';
+        }
+    }
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', updateButton);
+    });
+
+    startButton.addEventListener("click", function () {
+        if (!this.disabled) {
+            window.location.href = "{{ url_for('background') }}";
+        }
+    });
+</script>
+
+
+    </div>
+</div>
+</body>
+</html>

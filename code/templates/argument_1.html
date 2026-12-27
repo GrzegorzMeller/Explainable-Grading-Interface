@@ -1,0 +1,440 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+    <section class="left-column">
+
+        <div class="card">
+            <div class="label">Statement</div>
+            <div id="statement-content"></div>
+        </div>
+
+        <div class="card essay-card" style="margin-top:30px;">
+            <div class="label">Student's response</div>
+
+            <div class="argument-marker"></div>
+            <div id="student-response">
+
+            </div>
+
+            <p class="faded">
+                I disagree because digital technology can harm learning outcomes by weakening the teacher's role as master and replacing social interaction, thus losing authentic learning through practice and collaboration (Brown et al., 1989 ).
+            </p>
+
+            <p class="faded">
+                I disagree because, according to cognitive apprenticeship, the best learning performance is obtained through participation in authentic situations; digital technology leads to a return to imaginary examples and passive education, causing results to decline. (Basis: chapter Learning, slide 45)
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="right-column">
+
+        <div class="card grading">
+        <div class="label">Argument 1</div>
+            <div class="grading-content">
+                <!--<h3 class="section-title">Essential</h3>-->
+            
+                <div class="criterion" data-view="/essential_1.html" data-statement="statement_essential_1.html" data-legend='[{"color":"#7FB7C9","label":"Essential concepts in the statement"}, {"color":"#66B36A","label":"Position (pro or con) |"}]'>
+                    <div class="criterion-header">
+                        <div class="criterion-left">
+                            <span class="criterion-icon success">✓</span>
+                            <span class="criterion-text">
+                                Argument includes the essential elements of the statement?
+                            </span>
+                        </div>
+
+                        <i class="criterion-arrow fa-solid fa-chevron-up"></i>
+                    </div>
+
+                    <div class="criterion-body">
+                        <p class="criterion-description">
+                            The system validates whether the argument takes a clear position
+                            and whether it contains the essential elements of the statement.
+                        </p>
+
+                        <div class="criterion-divider"></div>
+                            <ul class="criterion-explanation" style="margin-left:0px;">
+                                {% if ver == 3 %}
+                                    <li>The argument states <span class="annotated green">I agree <span class="annotation-ref green">1</span> </span> which shows a clear position.</li>
+                                    <li>The essential elements of the statement: <span class="annotation-ref light-blue">2</span> and <span class="annotation-ref light-blue">3</span>, are present in the argument.</li>
+                                {% elif ver == 2 %}
+                                    <li>The argument states <i>I agree</i> which shows a clear position.</li>
+                                    <li>The essential elements of the statement are: <i>digital technology</i> and <i>impact on the learning outcomes of students</i>. Both are present in the argument.</li>
+                                {% endif %}
+                            </ul>
+
+                        <!-- Legend for this criterion -->
+                        {% if ver == 3 %}
+                        <div class="criterion-legend">
+                            <span class="legend-title">Legend:</span>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#66B36A"></div>
+                                <span class="legend-label">Position (pro or con)</span>
+                            </div>
+
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#7FB7C9"></div>
+                                <span class="legend-label">Essential elements</span>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+
+
+                </div>
+
+                <div class="score-row">
+                    <span>suggested score: 0.5 / 0.5</span>
+                    <form action="{{ url_for('save_score_route') }}" method="post">
+                        <input type="hidden" name="argument" value="1">
+                        <input type="hidden" name="criterion" value="essential_1">
+                        <div class="score-input-wrapper">
+                            <label class="score-label" for="score-1">score:</label>
+                            <select name="score" class="score-select" onchange="saveScore(this.form)">
+                                <option value="" {% if scores.get("essential_1") is none %}selected{% endif %}></option>
+                                <option value="0" {% if scores.get("essential_1") == 0 %}selected{% endif %}>0</option>
+                                <option value="0.5" {% if scores.get("essential_1") == 0.5 %}selected{% endif %}>0.5</option>
+                            </select>
+                            <span class="score-max">/ 0.5</span>
+                        </div>
+                    </form>
+                </div>
+                <hr />
+                <div class="criterion" data-view="/essential_2.html" data-legend='[{"color":"rgba(7, 69, 239, 0.6)","label":"Course Concept |"}]'>
+                    <div class="criterion-header">
+                        <div class="criterion-left">
+                            <span class="criterion-icon success">✓</span>
+                            <span class="criterion-text">
+                                Argument is related to the course contents?
+                            </span>
+                        </div>
+
+                        <i class="criterion-arrow fa-solid fa-chevron-up"></i>
+                    </div>
+
+                    <div class="criterion-body">
+                        <p class="criterion-description">
+                            The system validates if the argument includes at least one of the key concepts of the course.
+                            <a href="#" class="rubric-link" data-rubric="course-concepts">
+                                View all course concepts &gt;
+                            </a>
+                        </p>
+                        <div class="criterion-divider"></div>
+                        <p class="criterion-explanation">
+                            The following concepts from the course are present in the argument:
+                        </p>
+                            <ul class="criterion-explanation" style="margin-left:0px;">
+                                {% if ver == 3 %}
+                                <li><span class="annotated blue">behaviorism <span class="annotation-ref blue">1</span></span></li>
+                                <li><span class="annotated blue">teaching machines <span class="annotation-ref blue">2</span></span></li>
+                                <li><span class="annotated blue">learning outcomes <span class="annotation-ref blue">3</span></span></li>
+                                {% elif ver == 2 %}
+                                <li>behaviorism </li>
+                                <li>teaching machines </li>
+                                <li>learning outcomes </li>
+                                {% endif %}
+                            </ul>
+
+                        <!-- Legend for this criterion -->
+                        {% if ver == 3 %}
+                        <div class="criterion-legend">
+                            <span class="legend-title">Legend:</span>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:rgba(7, 69, 239, 0.6)"></div>
+                                <span class="legend-label">Course Concept</span>
+                            </div>
+                        </div>
+                        {% endif %}
+                     </div>
+                </div>
+
+
+            <div class="score-row">
+                <span>suggested score: 0.5 / 0.5</span>
+                <form action="{{ url_for('save_score_route') }}" method="post">
+                    <input type="hidden" name="argument" value="1">
+                    <input type="hidden" name="criterion" value="essential_2">
+                    <div class="score-input-wrapper">
+                        <label class="score-label" for="score-1">score:</label>
+                        <select name="score" class="score-select" onchange="saveScore(this.form)">
+                            <option value="" {% if scores.get("essential_2") is none %}selected{% endif %}></option>
+                            <option value="0" {% if scores.get("essential_2") == 0 %}selected{% endif %}>0</option>
+                            <option value="0.5" {% if scores.get("essential_2") == 0.5 %}selected{% endif %}>0.5</option>
+                        </select>
+                        <span class="score-max">/ 0.5</span>
+                    </div>
+                </form>
+            </div>
+
+            <hr>
+
+            <!--<h3 class="section-title">Content</h3>-->
+
+            <div class="criterion" data-view="/content_1.html" data-legend='[{"color":"#7FB7C9","label":"Cause"}, {"color":"#AB7BE0","label":"Effect |"}]'>
+                <div class="criterion-header">
+                    <div class="criterion-left">
+                        <span class="criterion-icon warning">!</span>
+                        <span class="criterion-text">
+                            Argument identifies a cause, its specific tool, and a potential effect?
+                        </span>
+                    </div>
+
+                    <i class="criterion-arrow fa-solid fa-chevron-up"></i>
+                </div>
+
+                <div class="criterion-body">
+                    <p class="criterion-description error">
+                        The system validates whether the argument identifies a cause, provides a specific tool as an example of the cause (e.g., a mobile app, a device, a computer program), and identifies a potential effect resulting from it. <a href="#" class="rubric-link" data-rubric="content-1">Read More &gt;</a>
+                    </p>
+                    <div class="criterion-divider error"></div>
+                        <p class="criterion-explanation">
+                           {% if ver == 3 %}
+                           It is not clear how <span class="annotated light-blue">teaching machines as form of digital technology <span class="annotation-ref light-blue">1</span></span> can support an effect in which: <span class="annotated purple">Students learn actively, at their own pace and level <span class="annotation-ref purple">2</span></span>. No concrete application of the cause is provided to explain how teaching machines are used in practice to produce this effect.
+                           {% elif ver == 2 %}
+                           It is not clear how teaching machines can support students in learning actively and at their own pace and level. The statement would benefit from a concrete example illustrating how teaching machines can be used in practice to support this kind of learning.
+                           {% endif %}
+                        </p>
+
+                    <!-- Legend for this criterion -->
+                    {% if ver == 3 %}
+                        <div class="criterion-legend">
+                            <span class="legend-title">Legend:</span>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#7FB7C9"></div>
+                                <span class="legend-label">Cause</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color missing">
+                                    <span class="missing-cross">×</span>
+                                </span>
+                                <span style="color:#c75c5c">Specific tool (missing)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#AB7BE0"></div>
+                                <span class="legend-label">Effect</span>
+                            </div>
+                        </div>
+                        {% endif %}
+                 </div>
+            </div>
+             <div class="score-row">
+                <span>suggested score: 0 / 0.5</span>
+                <form action="{{ url_for('save_score_route') }}" method="post">
+                    <input type="hidden" name="argument" value="1">
+                    <input type="hidden" name="criterion" value="content_1">
+                    <div class="score-input-wrapper">
+                        <label class="score-label" for="score-1">score:</label>
+                        <select name="score" class="score-select" onchange="saveScore(this.form)">
+                            <option value="" {% if scores.get("content_1") is none %}selected{% endif %}></option>
+                            <option value="0" {% if scores.get("content_1") == 0 %}selected{% endif %}>0</option>
+                            <option value="0.5" {% if scores.get("content_1") == 0.5 %}selected{% endif %}>0.5</option>
+                        </select>
+                        <span class="score-max">/ 0.5</span>
+                    </div>
+                </form>
+            </div>
+            <hr />
+            <div class="criterion" data-view="/content_2.html">
+                <div class="criterion-header">
+                    <div class="criterion-left">
+                        <span class="criterion-icon success">✓</span>
+                        <span class="criterion-text">
+                            Argument contains no content errors?
+                        </span>
+                    </div>
+
+                    <i class="criterion-arrow fa-solid fa-chevron-up"></i>
+                </div>
+
+                <div class="criterion-body">
+                    <p class="criterion-description">
+                        The system validates if the argument contains no content errors, by comparing it with the course text. Statements that extend beyond the course text are allowed and are only flagged when they contradict the theory.
+                    </p>
+                    <div class="criterion-divider"></div>
+                    <p class="criterion-explanation">
+                        According to the Course Text:
+                    </p>
+                        <div class="quote-box">
+                            An important contribution of the behaviourist research and in particular
+                            Skinner's is that teaching as a professional activity is considered and
+                            was scientifically substantiated. Skinner was also convinced that by
+                            creating "teaching machines" education could be greatly improved,
+                            including the possibilities for individualization. Each student can
+                            progress at their own pace with a systematically developed and
+                            well-considered program to work.
+                        </div>
+                    <p class="criterion-explanation">
+                        {% if ver == 3 %}
+                        Which is in line with the student’s statement marked as <span class="inline-tag success">correct</span>.
+                        {% elif ver == 2 %}
+                        Which is in line with the student’s statement.
+                        {% endif %}
+                    </p>
+                 </div>
+            </div>
+            
+            <div class="score-row">
+                <span>suggested score: 0.5 / 0.5</span>
+                <form action="{{ url_for('save_score_route') }}" method="post">
+                    <input type="hidden" name="argument" value="1">
+                    <input type="hidden" name="criterion" value="content_2">
+                    <div class="score-input-wrapper">
+                        <label class="score-label" for="score-1">score:</label>
+                        <select name="score" class="score-select" onchange="saveScore(this.form)">
+                            <option value="" {% if scores.get("content_2") is none %}selected{% endif %}></option>
+                            <option value="0" {% if scores.get("content_2") == 0 %}selected{% endif %}>0</option>
+                            <option value="0.5" {% if scores.get("content_2") == 0.5 %}selected{% endif %}>0.5</option>
+                        </select>
+                        <span class="score-max">/ 0.5</span>
+                    </div>
+                </form>
+            </div>
+
+            <hr>
+
+            <!--<h3 class="section-title">Depth</h3>-->
+
+            <div class="criterion" data-view="/depth_1.html" data-legend='[{"color":"#66B36A","label":"Indicator of a nuanced language |"}]'>
+                <div class="criterion-header">
+                    <div class="criterion-left">
+                        <span class="criterion-icon success">✓</span>
+                        <span class="criterion-text">
+                            Argument is nuanced?
+                        </span>
+                    </div>
+
+                    <i class="criterion-arrow fa-solid fa-chevron-up"></i>
+                </div>
+
+                <div class="criterion-body" >
+                    <p class="criterion-description">
+                        The system validates if the argument avoids absolute claims (e.g., ‘always’, ‘never’), and if it uses conditional language (e.g., ‘can’, ‘may’, ‘could’). <a href="#" class="rubric-link" data-rubric="depth-1">
+                                View all nuance indicators &gt;
+                            </a>
+                    </p>
+                    <div class="criterion-divider"></div>
+                    <p class="criterion-explanation">
+                        <ul class="criterion-explanation" style="margin-left:0px;">
+                            {% if ver == 3 %}
+                            <li>The argument states <span class="annotated green">within behaviorism <span class="annotation-ref green">1</span> </span> which indicates nuance.</li>
+                            <li>There are no absolute statements (e.g., always, never) in the argument.</li>
+                            {% elif ver == 2 %}
+                            <li>The argument states <i>within behaviorism</i> which indicates nuance.</li>
+                            <li>There are no absolute statements (e.g., always, never) in the argument.</li>
+                            {% endif %}
+                        </ul>
+                    </p>
+
+                    <!-- Legend for this criterion -->
+                        {% if ver == 3 %}
+                        <div class="criterion-legend">
+                            <span class="legend-title">Legend:</span>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#66B36A"></div>
+                                <span class="legend-label">Nuanced Language</span>
+                            </div>
+                        </div>
+                        {% endif %}
+                </div>
+            </div>
+            <div class="score-row">
+                <span>suggested score: 0.5 / 0.5</span>
+                <form action="{{ url_for('save_score_route') }}" method="post">
+                    <input type="hidden" name="argument" value="1">
+                    <input type="hidden" name="criterion" value="depth_1">
+                    <div class="score-input-wrapper">
+                        <label class="score-label" for="score-1">score:</label>
+                        <select name="score" class="score-select" onchange="saveScore(this.form)">
+                            <option value="" {% if scores.get("depth_1") is none %}selected{% endif %}></option>
+                            <option value="0" {% if scores.get("depth_1") == 0 %}selected{% endif %}>0</option>
+                            <option value="0.5" {% if scores.get("depth_1") == 0.5 %}selected{% endif %}>0.5</option>
+                        </select>
+                        <span class="score-max">/ 0.5</span>
+                    </div>
+                </form>
+            </div>
+            <hr />
+            <div class="criterion" data-view="/depth_2.html" data-legend='[{"color":"rgba(7, 69, 239, 0.6)","label":"Theoretical Framework"}, {"color":"#AB7BE0","label":"Cited Source |"}]'>
+                <div class="criterion-header">
+                    <div class="criterion-left">
+                        <span class="criterion-icon success">✓</span>
+                        <span class="criterion-text">
+                            Argument contains a recognized framework–source pair?
+                        </span>
+                    </div>
+
+                    <i class="criterion-arrow fa-solid fa-chevron-up"></i>
+                </div>
+
+                <div class="criterion-body">
+                    <p class="criterion-description">
+                        The system checks whether the argument contains a framework–source pair recognized in the course list. <a href="#" class="rubric-link" data-rubric="depth-2">
+                                View recognized framework–source pairs &gt;
+                            </a>
+                    </p>
+                    <div class="criterion-divider"></div>
+                    <p class="criterion-explanation">
+                        {% if ver == 3 %}
+                        The argument mentions <span class="annotated blue">behaviorism <span class="annotation-ref blue">1</span></span> which is a theoretical framework directly connected to the work of <span class="annotated purple">(Skinner, 1958) <span class="annotation-ref purple">2</span></span>.
+                        {% elif ver == 2 %}
+                        The argument mentions <i>behaviorism</i> which is a theoretical framework directly connected to the work of (Skinner, 1958).
+                        {% endif %}
+                    </p>
+                    <!-- Legend for this criterion -->
+                        {% if ver == 3 %}
+                        <div class="criterion-legend">
+                            <span class="legend-title">Legend:</span>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:rgba(7, 69, 239, 0.6)"></div>
+                                <span class="legend-label">Theoretical Framework</span>
+                            </div>
+
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#AB7BE0"></div>
+                                <span class="legend-label">Source</span>
+                            </div>
+                        </div>
+                        {% endif %}
+                </div>
+            </div>
+
+            <div class="score-row">
+                <span>suggested score: 0.5 / 0.5</span>
+                <form action="{{ url_for('save_score_route') }}" method="post">
+                    <input type="hidden" name="argument" value="1">
+                    <input type="hidden" name="criterion" value="depth_2">
+                    <div class="score-input-wrapper">
+                        <label class="score-label" for="score-1">score:</label>
+                        <select name="score" class="score-select" onchange="saveScore(this.form)">
+                            <option value="" {% if scores.get("depth_2") is none %}selected{% endif %}></option>
+                            <option value="0" {% if scores.get("depth_2") == 0 %}selected{% endif %}>0</option>
+                            <option value="0.5" {% if scores.get("depth_2") == 0.5 %}selected{% endif %}>0.5</option>
+                        </select>
+                        <span class="score-max">/ 0.5</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+const pageConfig = {
+    currentArgument: "argument_1",
+    currentArgumentNumber: 1,
+    previousPage: null,
+    nextPage: "/argument_2",
+    ver: {{ ver }}
+};
+</script>
+
+
+{% endblock %}

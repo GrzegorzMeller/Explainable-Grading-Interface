@@ -1,0 +1,271 @@
+{% extends "base_obj.html" %}
+
+{% block content %}
+
+<div style="
+    background:#1A8095;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 28px;
+    font-size:17px;
+    font-weight:600;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+">
+
+    <!-- Title -->
+    <div>
+        ✍ AI Assessment Tool for the Instructional Psychology Course
+    </div>
+
+    <!-- Final questionnaire progress -->
+    <div style="
+        display:flex;
+        align-items:center;
+        gap:10px;
+        font-size:13px;
+        font-weight:400;
+        white-space:nowrap;
+    ">
+
+        <span style="font-weight:600;">
+            Final Questionnaire
+        </span>
+
+        <span style="opacity:.7;">|</span>
+
+        <!-- Current -->
+        <span style="opacity:.65;">
+            ○ NASA-TLX
+        </span>
+
+        <span style="opacity:.55;">→</span>
+
+        <!-- Upcoming -->
+        <span style="opacity:.65;">
+            ○ Question 1
+        </span>
+
+        <span style="opacity:.55;">→</span>
+
+        <span style="opacity:.65;">
+            ○ Question 2
+        </span>
+
+        <span style="opacity:.55;">→</span>
+
+        <span style="font-weight:600;">
+            ● Question 3
+        </span>
+
+        <span style="opacity:.55;">→</span>
+
+        <span style="opacity:.65;">
+            ○ Done
+        </span>
+
+        <span style="
+            margin-left:4px;
+            padding:3px 8px;
+            border-radius:12px;
+            background:rgba(255,255,255,.15);
+            font-size:12px;
+        ">
+            4 / 4
+        </span>
+
+    </div>
+
+</div>
+
+<div class="page">
+
+    <section class="left-column">
+
+        <div class="card">
+            <div class="label">Statement</div>
+            <div id="statement-content">The integration of digital technology in education has a positive impact on the learning outcomes of students.</div>
+        </div>
+
+        <div class="card essay-card" style="margin-top:30px;">
+            <div class="label">Student's response</div>
+
+            <div>
+                <blockquote>
+                    {% if ver == 3 %}
+                    I disagree because digital technology can harm learning outcomes by weakening the teacher's role as master and replacing social interaction, thus losing <span class="annotated blue">authentic learning <span class="annotation-ref blue">1</span></span> through practice and collaboration <span class="annotated purple">(Brown et al., 1989) <span class="annotation-ref purple">2</span></span>.
+                    {% elif ver == 2 %}
+                    I disagree because digital technology can harm learning outcomes by weakening the teacher's role as master and replacing social interaction, thus losing authentic learning through practice and collaboration (Brown et al., 1989).
+                    {% endif %}
+                </blockquote>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="right-column">
+
+        <div class="card grading" style="height: auto !important;">
+        <div class="label">Argument 2</div>
+            <div class="grading-content">
+
+
+            <div class="criterion open" data-view="/depth_2.html" data-legend='[{"color":"#D97706","label":"Theoretical Framework (uncertain)"}, {"color":"#AB7BE0","label":"Cited Source |"}]'>
+                <div class="criterion-header">
+                    <div class="criterion-left">
+                        <span class="criterion-icon success">✓</span>
+                        <span class="criterion-text">
+                            Argument contains a recognized framework–source pair?
+                        </span>
+                    </div>
+
+                    <i class="criterion-arrow fa-solid fa-chevron-up"></i>
+                </div>
+
+                <div class="criterion-body">
+                    <p class="criterion-description">
+                        The system checks whether the argument contains a framework–source pair recognized in the course list. <a href="#" class="rubric-link" data-rubric="depth-2">
+                                View recognized framework–source pairs &gt;
+                            </a>
+                    </p>
+                    <div class="criterion-divider"></div>
+                    <p class="criterion-explanation">
+                        {% if ver == 3 %}
+                        The argument mentions <span class="annotated blue">authentic learning <span class="annotation-ref blue">1</span></span> as a theoretical framework, which is directly connected to the work of <span class="annotated purple">(Brown, 1958) <span class="annotation-ref purple">2</span></span>.
+                        {% elif ver == 2 %}
+                        The argument mentions <i>authentic learning</i> as a theoretical framework, which is directly connected to the work of (Brown, 1958).
+                        {% endif %}
+                    </p>
+                    <!-- Legend for this criterion -->
+                        {% if ver == 3 %}
+                        <div class="criterion-legend">
+                            <span class="legend-title">Legend:</span>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:rgba(7, 69, 239, 0.6)"></div>
+                                <span class="legend-label">Theoretical Framework</span>
+                            </div>
+
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#AB7BE0"></div>
+                                <span class="legend-label">Source</span>
+                            </div>
+                        </div>
+                        {% endif %}
+                 </div>
+            </div>
+            <div class="score-row">
+                <span>suggested score: 0.5 / 0.5</span>
+                <form action="{{ url_for('save_score_route') }}" method="post">
+                    <input type="hidden" name="argument" value="2">
+                    <input type="hidden" name="criterion" value="depth_2">
+                    <div class="score-input-wrapper">
+                        <label class="score-label" for="score-1">score:</label>
+                        <select name="score" class="score-select" onchange="saveScore(this.form)" disabled>
+                            <option value="" {% if scores.get("depth_2") is none %}selected{% endif %}></option>
+                            <option value="0" {% if scores.get("depth_2") == 0 %}selected{% endif %}>0</option>
+                            <option value="0.5" {% if scores.get("depth_2") == 0.5 %}selected{% endif %}>0.5</option>
+                        </select>
+                        <span class="score-max">/ 0.5</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    <a href="#" id="view-rubrics-btn">View the full grading criteria</a>
+</footer>
+
+<form action="{{ url_for('objective_3') }}" method="POST">
+<div style="
+    margin-top: 22px;
+    padding: 28px 44px 36px 44px;
+    border-top: 4px solid #d5dadd;
+    background: #f4f6f8;
+">
+
+    <div style="
+        max-width: 1050px;
+        margin: 0 auto;
+    ">
+
+        <p style="
+            margin: 0 0 22px 0;
+            font-size: 22px;
+            line-height: 1.5;
+            color: black;
+        ">
+            You previously graded the rubric above for <strong>{{ "%.1f"|format(scores.get("depth_2"))|replace(".0", "") }}</strong>. What informed your grading decision? Please describe what you considered when deciding which score was more appropriate.
+        </p>
+
+        <div style="
+            background: white;
+            border: 1px solid #d5dadd;
+            border-radius: 10px;
+            padding: 20px 22px;
+        ">
+
+            <textarea
+                id="understanding-response"
+                name="understanding_response"
+                rows="5"
+                required
+                placeholder="Explain your reasoning here..."
+                style="
+                    display: block;
+                    width: 100%;
+                    box-sizing: border-box;
+                    padding: 12px 14px;
+                    border: 1px solid #cfd4d8;
+                    border-radius: 7px;
+                    font-family: inherit;
+                    font-size: 15px;
+                    line-height: 0.85;
+                    color: #333;
+                    resize: vertical;
+                "
+            ></textarea>
+
+        </div>
+
+    </div>
+
+    <button
+    type="submit"
+    id="continue-button"
+    style="
+        display: block;
+        margin: 24px auto 0 auto;
+        padding: 10px 28px;
+        border: none;
+        border-radius: 7px;
+        background: #2f8fa3;
+        color: white;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+    "
+>
+    Continue
+</button>
+</div>
+</form>
+
+<script>
+    const pageConfig = {
+    currentArgument: "argument_2",
+    currentArgumentNumber: 2,
+    previousPage: "/argument_1",
+    nextPage: "/argument_3"
+};
+</script>
+
+
+{% endblock %}

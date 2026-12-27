@@ -1,0 +1,366 @@
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#f5f7fb;
+
+    color:#333;
+
+}
+
+.page{
+
+    min-height:100vh;
+
+}
+
+.top-bar{
+
+    background:#1A8095;
+
+    color:white;
+
+    text-align:center;
+
+    padding:14px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+
+}
+
+.login-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:calc(100vh - 60px);
+
+}
+
+.login-card{
+
+    width:460px;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:45px;
+
+    box-shadow:0 6px 18px rgba(0,0,0,.10);
+
+    text-align:center;
+
+}
+
+.login-card h1{
+
+    font-size:34px;
+
+    font-weight:600;
+
+    margin-bottom:20px;
+
+}
+
+.description{
+
+    font-size:16px;
+
+    line-height:1.7;
+
+    color:#666;
+
+    margin-bottom:35px;
+
+}
+
+#prolific-id{
+
+    width:100%;
+
+    padding:14px 18px;
+
+    font-size:16px;
+
+    font-family:'Poppins',sans-serif;
+
+    border:1px solid #cfd5de;
+
+    border-radius:10px;
+
+    outline:none;
+
+    transition:.2s;
+
+}
+
+#prolific-id:focus{
+
+    border-color:#1A8095;
+
+}
+
+#start-button{
+
+    width:100%;
+
+    margin-top:22px;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#1A8095;
+
+    color:white;
+
+    font-family:'Poppins',sans-serif;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+#start-button:hover{
+
+    background:#176f82;
+
+}
+
+#login-error{
+
+    margin-top:18px;
+
+    min-height:20px;
+
+    color:#c62828;
+
+    font-size:14px;
+
+}
+
+/* ==========================================
+   NASA-TLX QUESTIONNAIRE
+   ========================================== */
+
+.questionnaire-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    padding:50px 20px;
+
+    min-height:calc(100vh - 60px);
+
+}
+
+.questionnaire-card{
+
+    width:950px;
+
+    max-width:100%;
+
+    text-align:left;
+
+}
+
+.questionnaire-card h1{
+
+    text-align:center;
+
+}
+
+.questionnaire-card .description{
+
+    text-align:center;
+
+    margin-bottom:45px;
+
+}
+
+.question{
+
+    padding:28px 0;
+
+    border-bottom:1px solid #ececec;
+
+}
+
+.question:last-of-type{
+
+    border-bottom:none;
+
+}
+
+.question-title{
+
+    font-size:16px;
+
+    font-weight:600;
+
+    margin-bottom:8px;
+
+    color:#333;
+
+}
+
+.question-description{
+
+    font-size:16px;
+
+    color:#666;
+
+    line-height:1.6;
+
+    margin-bottom:22px;
+
+}
+
+
+/* ---------- Likert table ---------- */
+
+.likert-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    table-layout:fixed;
+
+}
+
+.likert-table th{
+
+    font-size:14px;
+
+    font-weight:500;
+
+    color:#777;
+
+    text-align:center;
+
+}
+
+.likert-table th:first-child{
+
+    width:140px;
+
+    text-align:left;
+
+}
+
+.likert-table th:last-child{
+
+    width:140px;
+
+    text-align:right;
+
+}
+
+.likert-table td{
+
+    padding:10px 0;
+
+    text-align:center;
+
+}
+
+.likert-table td:first-child{
+
+    text-align:left;
+
+}
+
+.likert-table td:last-child{
+
+    text-align:right;
+
+}
+
+
+/* ---------- Radio buttons ---------- */
+
+.likert-table input[type="radio"]{
+
+    transform:scale(1.25);
+
+    cursor:pointer;
+
+}
+
+
+/* ---------- Submit button ---------- */
+
+.questionnaire-card #start-button{
+
+    width:260px;
+
+    display:block;
+
+    margin:45px auto 0;
+
+}
+
+/* ---------- Thank You Page ---------- */
+
+.thank-you-text{
+
+    margin-top:20px;
+
+    font-size:17px;
+
+    line-height:1.7;
+
+    color:#555;
+
+    text-align:center;
+
+}
+
+.radio-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.radio-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.radio-options input[type="radio"] {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}

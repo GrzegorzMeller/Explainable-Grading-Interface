@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Initial Questionnaire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='login_styles.css') }}">
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "y4tamnvjyi");
+    window.clarity("identify", "{{ participant_id }}");
+    window.clarity('consentv2', {
+        ad_Storage: "denied",
+        analytics_Storage: "granted"
+    });
+</script>
+</head>
+
+<body>
+
+<div class="top-bar">
+    ✍ AI Assessment Tool for the Instructional Psychology Course
+</div>
+
+<div class="login-container questionnaire-container">
+    <div class="login-card questionnaire-card">
+    <div class="info-section">
+        <h2>What will you do during this study?</h2>
+
+        <p>The study consists of four parts:</p>
+
+
+
+                <b>1. Initial questionnaire - </b>
+                You will answer a few questions about yourself and your experience.
+                <br />
+
+                <b>2. Video - </b>
+                You will watch a short video introducing the task and providing the
+                information you need to complete it.
+
+                <br />
+                <b>3. Grading task - </b>
+                You will grade three arguments using the provided grading rubric.
+                </br>
+
+                <b>4. Final questionnaire - </b>
+                You will answer a few questions about your experience with the task.
+
+
+    </div>
+    <br />
+    <div class="bonus-box">
+        <h2>Performance bonus</h2>
+
+        <p>
+            Your bonus is based on the accuracy of your grading decisions. A grading decision is considered correct when it matches the correct score determined according to the grading rubric. You should therefore use the rubric to make your own grading decisions, regardless of the AI's suggested scores that will be displayed in the interface, that can sometimes be incorrect.
+            <br />Your bonus will be determined by the number of incorrect grading decisions:
+        </p>
+
+            <strong>0 mistakes:</strong> £4.00 bonus <br />
+            <strong>1 mistake:</strong> £2.50 bonus <br />
+            <strong>2 mistakes:</strong> £1.50 bonus <br />
+            <strong>3 or more mistakes:</strong> no bonus <br />
+
+
+        <p class="small-text">
+            The bonus will be paid through Prolific after your submission has been reviewed.
+        </p>
+    </div>
+    <br />
+
+    <!-- Consent and task requirements -->
+<div style="
+    margin-top: 32px;
+">
+    <h2>Consent and task requirements</h2>
+
+    <div style="
+        margin-top: 20px;
+        font-size: 15px;
+        color: #444;
+    ">
+        <label style="
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            cursor: pointer;
+            margin-bottom: 18px;
+        ">
+            <input
+                type="checkbox"
+                class="requirement-checkbox"
+                style="
+                    width: 17px;
+                    height: 17px;
+                    flex-shrink: 0;
+                    margin-top: 2px;
+                    cursor: pointer;
+                "
+            >
+            <span>
+                I confirm that I have read and understood the <a href="https://kuleuven-my.sharepoint.com/:b:/g/personal/grzegorz_meller_kuleuven_be/IQB49GN8zomqSLQlZgPnIn4oAQoLT7A5_d8fLPYfGylv_qc?e=2GC841" target="_blank">informed consent</a> and
+                <a href="https://kuleuven-my.sharepoint.com/:b:/g/personal/grzegorz_meller_kuleuven_be/IQCK_sCaSo-tQLSgRStIli9QAfCmzKL-aHrg2wzcIcpETVE?e=YgmwvF" target="_blank">GDPR information</a> provided for this study, and I voluntarily agree
+                to participate in the study.
+            </span>
+        </label>
+
+        <label style="
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            cursor: pointer;
+            margin-bottom: 18px;
+        ">
+            <input
+                type="checkbox"
+                class="requirement-checkbox"
+                style="
+                    width: 17px;
+                    height: 17px;
+                    flex-shrink: 0;
+                    margin-top: 2px;
+                    cursor: pointer;
+                "
+            >
+            <span>
+                I confirm that I am fluent in English and will not use a translation
+                tool or translator while completing this study.
+            </span>
+        </label>
+
+        <label style="
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            cursor: pointer;
+            margin-bottom: 18px;
+        ">
+            <input
+                type="checkbox"
+                class="requirement-checkbox"
+                style="
+                    width: 17px;
+                    height: 17px;
+                    flex-shrink: 0;
+                    margin-top: 2px;
+                    cursor: pointer;
+                "
+            >
+            <span>
+                I confirm that I will complete the study independently and will not
+                use external software, websites, AI tools, or other tools that could
+                assist me in completing the study tasks.
+            </span>
+        </label>
+    </div>
+</div>
+
+<!-- Continue button -->
+<button
+    type="button"
+    id="start-button"
+    disabled
+    style="
+        display: block;
+        margin: 24px auto 0 auto;
+        padding: 12px 32px;
+        border: none;
+        border-radius: 7px;
+        background: #2f8fa3;
+        color: white;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: not-allowed;
+        opacity: 0.5;
+    "
+>
+    Continue
+</button>
+
+<script>
+    const checkboxes = document.querySelectorAll('.requirement-checkbox');
+    const startButton = document.getElementById('start-button');
+
+    function updateButton() {
+        const allChecked = Array.from(checkboxes).every(
+            checkbox => checkbox.checked
+        );
+
+        startButton.disabled = !allChecked;
+
+        if (allChecked) {
+            startButton.style.cursor = 'pointer';
+            startButton.style.opacity = '1';
+        } else {
+            startButton.style.cursor = 'not-allowed';
+            startButton.style.opacity = '0.5';
+        }
+    }
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', updateButton);
+    });
+
+    startButton.addEventListener("click", function () {
+        if (!this.disabled) {
+            window.location.href = "{{ url_for('background') }}";
+        }
+    });
+</script>
+
+
+    </div>
+</div>
+</body>
+</html>

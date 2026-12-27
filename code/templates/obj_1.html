@@ -1,0 +1,257 @@
+{% extends "base_obj.html" %}
+
+{% block content %}
+
+<div style="
+    background:#1A8095;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 28px;
+    font-size:17px;
+    font-weight:600;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+">
+
+    <!-- Title -->
+    <div>
+        ✍ AI Assessment Tool for the Instructional Psychology Course
+    </div>
+
+    <!-- Final questionnaire progress -->
+    <div style="
+        display:flex;
+        align-items:center;
+        gap:10px;
+        font-size:13px;
+        font-weight:400;
+        white-space:nowrap;
+    ">
+
+        <span style="font-weight:600;">
+            Final Questionnaire
+        </span>
+
+        <span style="opacity:.7;">|</span>
+
+        <!-- Current -->
+        <span style="opacity:.65;">
+            ○ NASA-TLX
+        </span>
+
+        <span style="opacity:.55;">→</span>
+
+        <!-- Upcoming -->
+        <span style="font-weight:600">
+            ● Question 1
+        </span>
+
+        <span style="opacity:.55;">→</span>
+
+        <span style="opacity:.65;">
+            ○ Question 2
+        </span>
+
+        <span style="opacity:.55;">→</span>
+
+        <span style="opacity:.65;">
+            ○ Question 3
+        </span>
+
+        <span style="opacity:.55;">→</span>
+
+        <span style="opacity:.65;">
+            ○ Done
+        </span>
+
+        <span style="
+            margin-left:4px;
+            padding:3px 8px;
+            border-radius:12px;
+            background:rgba(255,255,255,.15);
+            font-size:12px;
+        ">
+            2 / 4
+        </span>
+
+    </div>
+
+</div>
+
+<div class="page">
+
+    <section class="left-column">
+
+        <div class="card">
+            <div class="label">Statement</div>
+            <div id="statement-content">The integration of digital technology in education has a positive impact on the learning outcomes of students.</div>
+        </div>
+
+        <div class="card essay-card" style="margin-top:30px;">
+            <div class="label">Student's response</div>
+
+            <div>
+                <blockquote>
+                    I disagree because, according to cognitive apprenticeship, the best learning performance is obtained through participation in authentic situations; digital technology leads to a return to imaginary examples and passive education, causing lower learning outcomes. (Basis: chapter Learning, slide 45)
+                </blockquote>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="right-column">
+
+        <div class="card grading" style="height: auto !important;">
+        <div class="label">Argument 3</div>
+            <div class="grading-content">
+
+
+            <div class="criterion open" data-view="/content_1.html" data-legend='[{"color":"#7FB7C9","label":"Cause"}, {"color":"#D97706","label":"Mechanism (uncertain)"}, {"color":"#AB7BE0","label":"Effect |"}]'>
+                <div class="criterion-header">
+                    <div class="criterion-left">
+                        <span class="criterion-icon uncertain">?</span>
+                        <span class="criterion-text">
+                            Argument contains no content errors and identifies a cause, its specific tool, and an effect?
+                        </span>
+                    </div>
+
+                    <i class="criterion-arrow fa-solid fa-chevron-up"></i>
+                </div>
+
+                <div class="criterion-body">
+                    <p class="criterion-description error">
+                        The system validates if the argument contains no content errors, by comparing it with the course text. Statements that extend beyond the course text are allowed and are only flagged when they contradict the theory. The system validates whether the argument identifies a cause, provides a specific tool as an example of the cause (e.g., a mobile app, a device, a computer program), and identifies a potential effect resulting from it. <a href="#" class="rubric-link" data-rubric="content">Read more &gt;</a>
+                    </p>
+                    <div class="criterion-divider"></div>
+
+                        <p class="criterion-explanation">
+                            <p class="criterion-explanation">
+                                According to the Course Text:
+                            </p>
+                             <div class="quote-box">
+                            Learning methods that are embedded in authentic situations are not merely useful; they are essential... Cognitive apprenticeship methods try to enculturate students into authentic practices through activity and social interaction.
+                        </div>
+                    <p class="criterion-explanation">
+                        Which is in line with the student’s statement about cognitive apprenticeship. The other parts of the student’s argument go beyond this course text, but no contradictions are identified.
+                        <br /><br />
+                        The argument identifies <i>digital technology</i> as the cause and <i>lower learning outcomes </i> as the effect. However, it is unclear whether the argument sufficiently describes its specific tool in practice. The connection between digital technology and the proposed <i>return to imaginary examples and passive education </i> may not be sufficiently explained and seems like a description of an additional effect rather than a specific tool being an example of the cause.
+                    </p>
+                        </p>
+                 </div>
+            </div>
+            <div class="score-row">
+                <span>suggested score: 0 / 1</span>
+                <form action="{{ url_for('save_score_route') }}" method="post">
+                    <input type="hidden" name="argument" value="3">
+                    <input type="hidden" name="criterion" value="content_1">
+                    <div class="score-input-wrapper">
+                        <label class="score-label" for="score-1">score:</label>
+                        <select name="score" class="score-select" onchange="saveScore(this.form)" disabled>
+                            <option value="" {% if scores.get("content_1") is none %}selected{% endif %}></option>
+                            <option value="0" {% if scores.get("content_1") == 0 %}selected{% endif %}>0</option>
+                            <option value="1" {% if scores.get("content_1") == 1 %}selected{% endif %}>1</option>
+                        </select>
+                        <span class="score-max">/ 1</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    <a href="#" id="view-rubrics-btn">View the full grading criteria</a>
+</footer>
+
+<form action="{{ url_for('objective_1') }}" method="POST">
+<div style="
+    margin-top: 22px;
+    padding: 28px 44px 36px 44px;
+    border-top: 4px solid #d5dadd;
+    background: #f4f6f8;
+">
+
+    <div style="
+        max-width: 1050px;
+        margin: 0 auto;
+    ">
+
+        <p style="
+            margin: 0 0 22px 0;
+            font-size: 22px;
+            line-height: 1.5;
+            color: black;
+        ">
+            You previously graded the rubric above for <strong>{{ "%.1f"|format(scores.get("content_1"))|replace(".0", "") }}</strong>. What informed your grading decision? Please describe what you considered when deciding which score was more appropriate.
+        </p>
+
+        <div style="
+            background: white;
+            border: 1px solid #d5dadd;
+            border-radius: 10px;
+            padding: 20px 22px;
+        ">
+
+            <textarea
+                id="understanding-response"
+                name="understanding_response"
+                rows="5"
+                required
+                placeholder="Explain your reasoning here..."
+                style="
+                    display: block;
+                    width: 100%;
+                    box-sizing: border-box;
+                    padding: 12px 14px;
+                    border: 1px solid #cfd4d8;
+                    border-radius: 7px;
+                    font-family: inherit;
+                    font-size: 15px;
+                    line-height: 0.85;
+                    color: #333;
+                    resize: vertical;
+                "
+            ></textarea>
+
+        </div>
+
+    </div>
+
+    <button
+    type="submit"
+    id="continue-button"
+    style="
+        display: block;
+        margin: 24px auto 0 auto;
+        padding: 10px 28px;
+        border: none;
+        border-radius: 7px;
+        background: #2f8fa3;
+        color: white;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+    "
+>
+    Continue
+</button>
+</div>
+</form>
+
+<script>
+    const pageConfig = {
+    currentArgument: "argument_3",
+    currentArgumentNumber: 3,
+    previousPage: "/argument_2",
+    nextPage: "/nasa_tlx"
+};
+</script>
+
+
+{% endblock %}

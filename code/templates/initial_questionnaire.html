@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Initial Questionnaire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='login_styles.css') }}">
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "y4tamnvjyi");
+    window.clarity("identify", "{{ participant_id }}");
+    window.clarity('consentv2', {
+        ad_Storage: "denied",
+        analytics_Storage: "granted"
+    });
+</script>
+</head>
+
+<body>
+
+<div class="top-bar">
+    ✍ AI Assessment Tool for the Instructional Psychology Course
+</div>
+
+<div class="login-container questionnaire-container">
+    <div class="login-card questionnaire-card">
+
+    <p class="intro">
+        <b>The following statements concern AI-based automated essay scoring systems that use large language models (e.g., ChatGPT) to automatically evaluate and grade students' open-ended exam responses.</b>
+        <br>
+        Please indicate how much you agree or disagree with each statement based on your general attitude toward this type of technology. There are no right or wrong answers. <br /><br /> 1 = Strongly disagree, 2 = Disagree, 3 = Neither agree nor disagree, 4 = Agree, 5	= Strongly agree.
+    </p>
+
+    <form method="POST" action="{{ url_for('save_initial_questionnaire') }}">
+
+        <!-- Q1 -->
+
+        <div class="question">
+            <p>Statement 1</p>
+            <div class="question-description">
+                Even though relying on AI-based automated essay scoring systems may sometimes have negative consequences, I generally prefer to trust rather than distrust their assessments.
+            </div>
+
+            <table class="likert-table">
+
+                <thead>
+                <tr>
+                    <th>Strongly disagree</th>
+                    {% for i in range(1,6) %}
+                    <th>{{ i }}</th>
+                    {% endfor %}
+                    <th>Strongly agree</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+
+                    <td></td>
+
+                    {% for i in range(1,6) %}
+                    <td>
+                        <input type="radio"
+                               name="trust_1"
+                               value="{{ i }}"
+                               required>
+                    </td>
+                    {% endfor %}
+
+                    <td></td>
+
+                </tr>
+                </tbody>
+
+            </table>
+
+
+
+        </div>
+
+        <!-- Q2 -->
+
+        <div class="question">
+            <p>Statement 2</p>
+            <div class="question-description">
+                I rarely trust AI-based automated essay scoring systems because I cannot handle the uncertainty associated with their grading decisions.
+            </div>
+
+            <table class="likert-table">
+
+                <thead>
+                <tr>
+                    <th>Strongly disagree</th>
+                    {% for i in range(1,6) %}
+                    <th>{{ i }}</th>
+                    {% endfor %}
+                    <th>Strongly agree</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+
+                    <td></td>
+
+                    {% for i in range(1,6) %}
+                    <td>
+                        <input type="radio"
+                               name="trust_2"
+                               value="{{ i }}"
+                               required>
+                    </td>
+                    {% endfor %}
+
+                    <td></td>
+
+                </tr>
+                </tbody>
+
+            </table>
+
+
+
+        </div>
+
+        <!-- Q3 -->
+
+        <div class="question">
+            <p>Statement 3</p>
+            <div class="question-description">
+                AI-based automated essay scoring systems are generally competent.
+            </div>
+
+            <table class="likert-table">
+
+                <thead>
+                <tr>
+                    <th>Strongly disagree</th>
+                    {% for i in range(1,6) %}
+                    <th>{{ i }}</th>
+                    {% endfor %}
+                    <th>Strongly agree</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+
+                    <td></td>
+
+                    {% for i in range(1,6) %}
+                    <td>
+                        <input type="radio"
+                               name="trust_3"
+                               value="{{ i }}"
+                               required>
+                    </td>
+                    {% endfor %}
+
+                    <td></td>
+
+                </tr>
+                </tbody>
+
+            </table>
+
+
+
+        </div>
+
+        <!-- Q4 -->
+
+        <div class="question">
+            <p>Statement 4</p>
+            <div class="question-description">
+                I am wary about the capabilities of AI-based automated essay scoring systems.
+            </div>
+
+            <table class="likert-table">
+
+                <thead>
+                <tr>
+                    <th>Strongly disagree</th>
+                    {% for i in range(1,6) %}
+                    <th>{{ i }}</th>
+                    {% endfor %}
+                    <th>Strongly agree</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+
+                    <td></td>
+
+                    {% for i in range(1,6) %}
+                    <td>
+                        <input type="radio"
+                               name="trust_4"
+                               value="{{ i }}"
+                               required>
+                    </td>
+                    {% endfor %}
+
+                    <td></td>
+
+                </tr>
+                </tbody>
+
+            </table>
+
+
+
+        </div>
+
+        <!-- Q5 -->
+
+        <div class="question">
+            <p>Statement 5</p>
+            <div class="question-description">
+                To show that you are reading the statements carefully, please select “Strongly disagree” for this statement.
+            </div>
+
+            <table class="likert-table">
+
+                <thead>
+                <tr>
+                    <th>Strongly disagree</th>
+                    {% for i in range(1,6) %}
+                    <th>{{ i }}</th>
+                    {% endfor %}
+                    <th>Strongly agree</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+
+                    <td></td>
+
+                    {% for i in range(1,6) %}
+                    <td>
+                        <input type="radio"
+                               name="trust_5"
+                               value="{{ i }}"
+                               required>
+                    </td>
+                    {% endfor %}
+
+                    <td></td>
+
+                </tr>
+                </tbody>
+
+            </table>
+
+
+
+        </div>
+
+        <!-- Q6 -->
+
+        <div class="question">
+            <p>Statement 6</p>
+            <div class="question-description">
+                I do not expect AI-based automated essay scoring systems to genuinely support teachers in grading students' open-ended responses.
+            </div>
+
+            <table class="likert-table">
+
+                <thead>
+                <tr>
+                    <th>Strongly disagree</th>
+                    {% for i in range(1,6) %}
+                    <th>{{ i }}</th>
+                    {% endfor %}
+                    <th>Strongly agree</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+
+                    <td></td>
+
+                    {% for i in range(1,6) %}
+                    <td>
+                        <input type="radio"
+                               name="trust_6"
+                               value="{{ i }}"
+                               required>
+                    </td>
+                    {% endfor %}
+
+                    <td></td>
+
+                </tr>
+                </tbody>
+
+            </table>
+
+
+
+        </div>
+
+        <!-- Q7 -->
+
+        <div class="question">
+            <p>Statement 7</p>
+            <div class="question-description">
+                I feel that AI-based automated essay scoring systems can generally be relied upon to grade students' open-ended exam responses as intended.
+            </div>
+
+            <table class="likert-table">
+
+                <thead>
+                <tr>
+                    <th>Strongly disagree</th>
+                    {% for i in range(1,6) %}
+                    <th>{{ i }}</th>
+                    {% endfor %}
+                    <th>Strongly agree</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+
+                    <td></td>
+
+                    {% for i in range(1,6) %}
+                    <td>
+                        <input type="radio"
+                               name="trust_7"
+                               value="{{ i }}"
+                               required>
+                    </td>
+                    {% endfor %}
+
+                    <td></td>
+
+                </tr>
+                </tbody>
+
+            </table>
+
+
+
+        </div>
+
+        <button type="submit" id="start-button">
+            Next
+        </button>
+
+    </form>
+</div>
+</div>
+
+</body>
+</html>
