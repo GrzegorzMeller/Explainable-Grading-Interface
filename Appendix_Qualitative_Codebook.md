@@ -18,12 +18,6 @@ The participant claims that the required tool is present: The participant recogn
 
 - Example: “i considered all three concepts, cause,tool and effect to be present in the response”
 
-### Code: qn_nuanced_interpretation_of_tool
-
-Accepts an implicit tool: The participant explicitly argues that the tool can be inferred from the text even though it is not directly named. The label describes an interpretive position and does not imply that it meets the scoring rule.
-
-- Example: The tool is not named, but the context makes it possible to infer which tool the student means.
-
 ### Code: qn_claiming_the_problem_is_with_the_effect_or_cause_description_not_lack_of_tool
 
 Attributes the problem to the cause or effect: The participant explains the shortcoming as an unclear, vague, irrelevant, or insufficient cause or effect rather than identifying a missing specific tool.
